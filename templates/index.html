@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Study Planner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="{{ session.get('theme','dark') }}">
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>📚 AI Study Planner</h1>
+
+        <div class="header-right">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                 class="avatar">
+
+            <a href="/theme" class="theme-btn">
+                Theme
+            </a>
+
+            <a href="/logout" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- WELCOME -->
+
+    <div class="welcome-box">
+
+        <h2>
+            Welcome, {{ session['username'] }}
+        </h2>
+
+        <h3>
+            🔥 Study Streak : {{ user['streak'] }} Days
+        </h3>
+
+    </div>
+
+    {% if days_left is not none %}
+
+    <div class="countdown-box">
+
+        <h2>📅 Exam Countdown</h2>
+
+        <h1>{{ days_left }}</h1>
+
+        <p>Days Remaining</p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- PROGRESS -->
+
+    <div class="progress-section">
+
+        <h3>Overall Progress</h3>
+
+        <div class="progress">
+
+            <div class="progress-fill"
+                 style="width:{{progress}}%">
+
+                {{progress}}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <form method="POST">
+
+        <div class="dashboard-grid">
+
+            <!-- PROFILE -->
+
+            <div class="panel">
+
+                <h2>👤 Profile & Preferences</h2>
+
+                <label>Student Name</label>
+
+                <input type="text"
+                       value="{{ session['username'] }}"
+                       readonly>
+
+                <label>Daily Study Hours</label>
+
+                <input type="number"
+                       name="hours"
+                       value="6"
+                       min="1"
+                       max="12">
+
+                <label>Learning Style</label>
+
+                <select>
+
+                    <option>Visual</option>
+                    <option>Reading</option>
+                    <option>Practical</option>
+
+                </select>
+
+            </div>
+
+            <!-- EXAM DATE -->
+
+            <div class="panel">
+
+                <h2>📅 Exam Date</h2>
+
+                <div class="form-group">
+
+                    <label>Select Exam Date</label>
+
+                    <input type="date"
+                           name="exam_date"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- SUBJECTS -->
+
+            <div class="panel">
+
+                <h2>📚 Subjects</h2>
+
+                {% for i in range(1,6) %}
+
+                <div class="subject-card">
+
+                    <input type="text"
+                           name="sub{{i}}"
+                           placeholder="Subject Name">
+
+                    <select name="diff{{i}}">
+
+                        <option value="Easy">Easy</option>
+
+                        <option value="Medium">Medium</option>
+
+                        <option value="Hard">Hard</option>
+
+                    </select>
+
+                    <input type="range"
+                           min="1"
+                           max="10"
+                           value="5"
+                           class="slider">
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- TIMETABLE -->
+                         <!-- SUBJECTS -->
+
+        
+
+            <!-- TIMETABLE -->
+
+            <div class="panel">
+
+                <h2>🗓 Smart Timetable</h2>
+
+                {% if timetable %}
+
+                <div class="timetable-grid">
+
+                    {% for slot in timetable %}
+
+                    <div class="slot-card {{slot.difficulty.lower()}}">
+
+                        <h3>{{slot.subject}}</h3>
+
+                        <p>{{slot.difficulty}}</p>
+
+                        <p class="hours">
+                            ⏱ {{slot.hours}} Hours
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <p>
+                    Generate a study plan to see timetable.
+                </p>
+
+                {% endif %}
+
+                <!-- ================= WEEKLY TIMETABLE ================= -->
+
+                <div class="weekly-table">
+
+                    <h2>📅 Weekly Study Schedule</h2>
+
+                    {% if timetable %}
+
+                    <div class="week-grid">
+
+                        <div class="day-card">
+                            <h3>Monday</h3>
+                            <div class="subject-box hard">
+                                <h4>{{ timetable[0].subject if timetable|length>0 else "Revision" }}</h4>
+                                <p>{{ timetable[0].hours if timetable|length>0 else 2 }} Hours</p>
+                            </div>
+                        </div>
+
+                        <div class="day-card">
+                            <h3>Tuesday</h3>
+                            <div class="subject-box medium">
+                                <h4>{{ timetable[1].subject if timetable|length>1 else "Revision" }}</h4>
+                                <p>{{ timetable[1].hours if timetable|length>1 else 2 }} Hours</p>
+                            </div>
+                        </div>
+
+                        <div class="day-card">
+                            <h3>Wednesday</h3>
+                            <div class="subject-box easy">
+                                <h4>{{ timetable[2].subject if timetable|length>2 else "Revision" }}</h4>
+                                <p>{{ timetable[2].hours if timetable|length>2 else 2 }} Hours</p>
+                            </div>
+                        </div>
+
+                        <div class="day-card">
+                            <h3>Thursday</h3>
+                            <div class="subject-box hard">
+                                <h4>{{ timetable[3].subject if timetable|length>3 else "Revision" }}</h4>
+                                <p>{{ timetable[3].hours if timetable|length>3 else 2 }} Hours</p>
+                            </div>
+                        </div>
+
+                        <div class="day-card">
+                            <h3>Friday</h3>
+                            <div class="subject-box medium">
+                                <h4>{{ timetable[4].subject if timetable|length>4 else "Revision" }}</h4>
+                                <p>{{ timetable[4].hours if timetable|length>4 else 2 }} Hours</p>
+                            </div>
+                        </div>
+
+                        <div class="day-card">
+                            <h3>Saturday</h3>
+                            <div class="subject-box easy">
+                                <h4>📖 Revision</h4>
+                                <p>2 Hours</p>
+                            </div>
+                        </div>
+
+                        <div class="day-card">
+                            <h3>Sunday</h3>
+                            <div class="subject-box medium">
+                                <h4>📝 Mock Test</h4>
+                                <p>3 Hours</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="btn" type="submit">
+            Generate Smart Timetable
+        </button>
+
+    </form>
+        <!-- ================= CHART ================= -->
+
+    <div class="chart-box">
+
+        <h2>📊 Study Analysis</h2>
+
+        {% if timetable %}
+
+        <img
+            src="{{ url_for('static', filename='chart.png') }}"
+            class="chart-image"
+            alt="Study Analysis">
+
+        {% else %}
+
+        <p style="text-align:center;">
+            Generate a study plan to view the analysis chart.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- ================= HISTORY ================= -->
+
+    <div class="history-box">
+
+        <h2>📚 Previous Study History</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Subject</th>
+                <th>Difficulty</th>
+                <th>Hours</th>
+                <th>Date</th>
+
+            </tr>
+
+            {% if history %}
+
+                {% for row in history %}
+
+                <tr>
+
+                    <td>{{ row.subject }}</td>
+                    <td>{{ row.difficulty }}</td>
+                    <td>{{ row.hours }}</td>
+                    <td>{{ row.created_date }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4">
+                        No Study History Available
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

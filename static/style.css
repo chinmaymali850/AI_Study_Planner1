@@ -1,0 +1,962 @@
+/* ==========================================
+   AI SMART STUDY PLANNER
+   PROFESSIONAL CSS - PART 1
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+    color:#ffffff;
+    padding:30px;
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.container{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    padding:20px 0;
+}
+
+.header h1{
+    font-size:34px;
+    color:#60a5fa;
+    font-weight:700;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.avatar{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:3px solid #60a5fa;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.theme-btn,
+.logout-btn{
+
+    text-decoration:none;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:.3s;
+
+}
+
+.theme-btn{
+
+    background:#8b5cf6;
+
+}
+
+.logout-btn{
+
+    background:#ef4444;
+
+}
+
+.theme-btn:hover,
+.logout-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.btn{
+
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+
+    background:linear-gradient(
+    90deg,
+    #3b82f6,
+    #8b5cf6
+    );
+
+    transition:.3s;
+
+    box-shadow:
+    0 0 15px rgba(59,130,246,.5);
+
+}
+
+.btn:hover{
+
+    transform:scale(1.02);
+
+    box-shadow:
+    0 0 25px rgba(59,130,246,.8);
+
+}
+
+/* ==========================
+   GLASS CARDS
+========================== */
+
+.panel,
+.welcome-box,
+.countdown-box,
+.chart-box,
+.history-box,
+.weekly-table{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.35);
+
+}
+
+/* ==========================
+   WELCOME
+========================== */
+
+.welcome-box{
+
+    margin-bottom:20px;
+
+}
+
+.welcome-box h2{
+
+    color:#60a5fa;
+
+    margin-bottom:10px;
+
+}
+
+.welcome-box h3{
+
+    color:#22c55e;
+
+}
+
+/* ==========================
+   COUNTDOWN
+========================== */
+
+.countdown-box{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+.countdown-box h2{
+
+    color:#facc15;
+
+    margin-bottom:10px;
+
+}
+
+.countdown-box h1{
+
+    font-size:60px;
+
+    color:#22c55e;
+
+}
+
+/* ==========================
+   PROGRESS
+========================== */
+
+.progress-section{
+
+    margin-bottom:30px;
+
+}
+
+.progress{
+
+    width:100%;
+    height:22px;
+    background:#1f2937;
+    border-radius:30px;
+    overflow:hidden;
+
+}
+
+.progress-fill{
+
+    height:100%;
+
+    background:linear-gradient(
+    90deg,
+    #22c55e,
+    #4ade80
+    );
+
+    text-align:center;
+
+    line-height:22px;
+
+    color:white;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+/* ==========================
+   DASHBOARD GRID
+========================== */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr 2fr;
+
+    gap:25px;
+
+    align-items:start;
+
+}
+
+.panel h2{
+
+    color:#60a5fa;
+
+    margin-bottom:20px;
+
+}
+
+.panel h2::after{
+
+    content:"";
+
+    display:block;
+
+    width:60px;
+
+    height:3px;
+
+    background:#3b82f6;
+
+    margin-top:8px;
+
+    border-radius:20px;
+
+}/* ==========================================
+   AI SMART STUDY PLANNER
+   PROFESSIONAL CSS - PART 2
+========================================== */
+
+/* ==========================
+   FORM INPUTS
+========================== */
+
+.panel label{
+    display:block;
+    margin-top:12px;
+    margin-bottom:6px;
+    color:#d1d5db;
+    font-weight:600;
+}
+
+.panel input,
+.panel select{
+
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #334155;
+    background:#0f172a;
+    color:white;
+    outline:none;
+    transition:.3s;
+
+}
+
+.panel input:focus,
+.panel select:focus{
+
+    border-color:#3b82f6;
+    box-shadow:0 0 10px rgba(59,130,246,.4);
+
+}
+
+/* ==========================
+   SUBJECT CARDS
+========================== */
+
+.subject-card{
+
+    background:#1e293b;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:18px;
+    transition:.3s;
+
+}
+
+.subject-card:hover{
+
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+
+}
+
+.slider{
+
+    width:100%;
+    margin-top:12px;
+    cursor:pointer;
+
+}
+
+/* ==========================
+   SMART TIMETABLE
+========================== */
+
+.timetable-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:20px;
+
+}
+
+.slot-card{
+
+    padding:20px;
+    border-radius:15px;
+    color:white;
+    text-align:center;
+    transition:.3s;
+
+}
+
+.slot-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.slot-card h3{
+
+    margin-bottom:10px;
+    font-size:22px;
+
+}
+
+.slot-card p{
+
+    margin-top:6px;
+
+}
+
+.hours{
+
+    margin-top:15px;
+    font-size:24px;
+    font-weight:bold;
+
+}
+
+/* Difficulty Colors */
+
+.easy{
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+}
+
+.medium{
+    background:linear-gradient(135deg,#d97706,#f59e0b);
+}
+
+.hard{
+    background:linear-gradient(135deg,#dc2626,#ef4444);
+}
+
+/* ==========================
+   WEEKLY STUDY SCHEDULE
+========================== */
+
+.weekly-table{
+
+    margin-top:35px;
+
+}
+
+.weekly-table h2{
+
+    color:#60a5fa;
+    margin-bottom:20px;
+
+}
+
+.week-grid{
+
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:15px;
+
+}
+
+.day-card{
+
+    background:#1e293b;
+    border-radius:15px;
+    padding:18px;
+    text-align:center;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+}
+
+.day-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.day-card h3{
+
+    color:#60a5fa;
+    margin-bottom:15px;
+    font-size:18px;
+
+}
+
+.subject-box{
+
+    padding:15px;
+    border-radius:12px;
+    color:white;
+
+}
+
+.subject-box h4{
+
+    font-size:18px;
+    margin-bottom:8px;
+
+}
+
+.subject-box p{
+
+    font-size:15px;
+
+}
+
+/* ==========================
+   RESPONSIVE WEEK GRID
+========================== */
+
+@media(max-width:1300px){
+
+.week-grid{
+    grid-template-columns:repeat(4,1fr);
+}
+
+}
+
+@media(max-width:900px){
+
+.week-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:550px){
+
+.week-grid{
+    grid-template-columns:1fr;
+}
+
+}/* ==========================================
+   AI SMART STUDY PLANNER
+   PROFESSIONAL CSS - PART 3
+========================================== */
+
+/* ==========================
+   CHART
+========================== */
+
+.chart-box{
+
+    margin-top:35px;
+
+}
+
+.chart-box h2{
+
+    color:#60a5fa;
+
+    margin-bottom:20px;
+
+}
+
+.chart-image{
+
+    width:100%;
+
+    max-width:700px;
+
+    display:block;
+
+    margin:auto;
+
+    border-radius:15px;
+
+    border:2px solid rgba(255,255,255,.08);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+/* ==========================
+   HISTORY TABLE
+========================== */
+
+.history-box{
+
+    margin-top:35px;
+
+}
+
+.history-box h2{
+
+    color:#60a5fa;
+
+    margin-bottom:20px;
+
+}
+
+.history-box table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+}
+
+.history-box th{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:15px;
+
+    font-size:15px;
+
+}
+
+.history-box td{
+
+    padding:14px;
+
+    background:#1e293b;
+
+    border-bottom:1px solid #334155;
+
+    text-align:center;
+
+}
+
+.history-box tr:hover td{
+
+    background:#2b3b52;
+
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#3b82f6;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#60a5fa;
+
+}
+
+/* ==========================
+   PLACEHOLDER
+========================== */
+
+::placeholder{
+
+    color:#94a3b8;
+
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+.panel,
+.welcome-box,
+.countdown-box,
+.weekly-table,
+.chart-box,
+.history-box{
+
+    animation:fadeIn .7s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.day-card,
+.slot-card,
+.subject-card{
+
+    transition:.3s;
+
+}
+
+.day-card:hover,
+.slot-card:hover,
+.subject-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+/* ==========================
+   PANEL HOVER
+========================== */
+
+.panel:hover,
+.chart-box:hover,
+.history-box:hover,
+.welcome-box:hover,
+.countdown-box:hover,
+.weekly-table:hover{
+
+    transform:translateY(-4px);
+
+    transition:.3s;
+
+    box-shadow:0 15px 40px rgba(59,130,246,.20);
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:1200px){
+
+.dashboard-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+}
+
+.header-right{
+
+    width:100%;
+
+    justify-content:flex-start;
+
+}
+
+.chart-image{
+
+    max-width:100%;
+
+}
+
+}
+
+@media(max-width:768px){
+
+body{
+
+    padding:15px;
+
+}
+
+.header h1{
+
+    font-size:28px;
+
+}
+
+.panel{
+
+    padding:18px;
+
+}
+
+.btn{
+
+    font-size:16px;
+
+    padding:13px;
+
+}
+
+.chart-image{
+
+    width:100%;
+
+}
+
+.history-box table{
+
+    display:block;
+
+    overflow-x:auto;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.header-right{
+
+    flex-wrap:wrap;
+
+}
+
+.avatar{
+
+    width:45px;
+
+    height:45px;
+
+}
+
+.welcome-box h2{
+
+    font-size:22px;
+
+}
+
+.countdown-box h1{
+
+    font-size:40px;
+
+}
+
+}
+
+/* ==========================
+   FOOTER SPACE
+========================== */
+
+.container{
+
+    padding-bottom:40px;
+
+}
+/* =========================
+   PROFESSIONAL LOGIN PAGE
+========================= */
+
+.login-page{
+    background:#eef3fb;
+    padding:0;
+}
+
+.login-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+.left-panel{
+    width:50%;
+    background:linear-gradient(135deg,#0f172a,#1e40af);
+    color:white;
+    padding:80px 50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left-panel h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.left-panel p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.left-panel ul{
+    list-style:none;
+}
+
+.left-panel li{
+    font-size:18px;
+    margin:15px 0;
+}
+
+.login-card{
+    width:430px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    margin:auto;
+}
+
+.login-card h2{
+    text-align:center;
+    color:#1e293b;
+    margin-bottom:25px;
+}
+
+.login-card input{
+    width:100%;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+.login-card button{
+    width:100%;
+    padding:14px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.login-card button:hover{
+    background:#1d4ed8;
+}
+
+.login-card p{
+    text-align:center;
+    margin-top:15px;
+}
+
+.login-card a{
+    color:#2563eb;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+.login-wrapper{
+    flex-direction:column;
+}
+
+.left-panel{
+    width:100%;
+    padding:40px 20px;
+}
+
+.login-card{
+    width:90%;
+    margin:20px auto;
+}
+
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Planner Login</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+
+<div class="login-wrapper">
+
+    <div class="left-panel">
+
+        <h1>📚 AI Smart Study Planner</h1>
+
+        <p>
+            Plan Smarter. Study Better.
+        </p>
+
+        <ul>
+            <li>✔ Personalized Study Plans</li>
+            <li>✔ Progress Tracking</li>
+            <li>✔ Daily Study Streaks</li>
+            <li>✔ Study Analytics Charts</li>
+        </ul>
+
+    </div>
+
+    <div class="login-card">
+
+        <h2>Welcome Back</h2>
+
+        <form method="POST">
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="/signup">Signup</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
